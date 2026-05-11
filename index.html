@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimulaAgro 2026 - Simulador de Colheita</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #2e7d32; /* Verde campo */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        h1 { margin: 10px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+
+        #game-container {
+            position: relative;
+            width: 600px;
+            height: 400px;
+            background-color: #c5a059; /* Cor de terra/plantação */
+            border: 5px solid #5d4037;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        #player {
+            position: absolute;
+            width: 50px;
+            height: 60px;
+            background-color: #d32f2f; /* Colheitadeira Vermelha */
+            border-radius: 5px;
+            transition: transform 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 10px;
+            border: 2px solid #000;
+        }
+
+        .grain {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ffd600; /* Milho */
+            border-radius: 50%;
+        }
+
+        #ui {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 20px;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🚜 SimulaAgro 2026</h1>
+    <p>Use as setas do teclado para colher o milho!</p>
+
+    <div id="game-container">
+        <div id="player">🚜</div>
+    </div>
+
+    <div id="ui">
+        Sacos Colhidos: <span id="score">0</span>
+    </div>
+
+    <script>
+        const container = document.getElementById('game-container');
+        const player = document.getElementById('player');
+        const scoreElement = document.getElementById('score');
+        
+        let score = 0;
+        let playerX = 275;
+        let playerY = 170;
+        const speed = 15;
+
+        // Atualiza posição inicial
+        updatePosition();
+
+        // Função para criar grãos aleatórios
+        function createGrain() {
+            const grain = document.createElement('div');
+            grain.className = 'grain';
+            grain.style.left = Math.random() * (580) + 'px';
+            grain.style.top = Math.random() * (380) + 'px';
+            container.appendChild(grain);
+        }
+
+        // Gera 10 grãos iniciais
+        for(let i=0; i<10; i++) createGrain();
+
+        function updatePosition() {
+            player.style.left = playerX + 'px';
+            player.style.top = playerY + 'px';
+        }
+
+        // Controle de movimento
+        window.addEventListener('keydown', (e) => {
+            switch(e.key) {
+                case 'ArrowUp': if(playerY > 0) playerY -= speed; break;
+                case 'ArrowDown': if(playerY < 340) playerY += speed; break;
+                case 'ArrowLeft': if(playerX > 0) playerX -= speed; break;
+                case 'ArrowRight': if(playerX < 550) playerX += speed; break;
+            }
+            updatePosition();
+            checkCollision();
+        });
+
+        // Detecta se a máquina passou por cima do milho
+        function checkCollision() {
+            const grains = document.getElementsByClassName('grain');
+            const pRect = player.getBoundingClientRect();
+
+            for (let grain of grains) {
+                const gRect = grain.getBoundingClientRect();
+
+                if (!(pRect.right < gRect.left || 
+                      pRect.left > gRect.right || 
+                      pRect.bottom < gRect.top || 
+                      pRect.top > gRect.bottom)) {
+                    
+                    grain.remove();
+                    score++;
+                    scoreElement.innerText = score;
+                    createGrain(); // Cria um novo grão para a colheita não parar
+                }
+            }
+        }
+    </script>
+</body>
+</html>
