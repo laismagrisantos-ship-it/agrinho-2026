@@ -1,0 +1,85 @@
+/* Configurações Gerais */
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #2e7d32; /* Verde que lembra o campo */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+h1 {
+    margin: 20px 0 10px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    font-size: 2.5rem;
+}
+
+p {
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+/* Área da Plantação */
+#game-container {
+    position: relative;
+    width: 800px; /* Aumentei um pouco para dar mais espaço */
+    height: 500px;
+    background-color: #c5a059; /* Cor de terra/palha */
+    border: 8px solid #5d4037; /* Moldura de "madeira" */
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    overflow: hidden;
+    cursor: none; /* Esconde o mouse dentro do jogo */
+}
+
+/* A Colheitadeira */
+#player {
+    position: absolute;
+    width: 60px;
+    height: 80px;
+    background-color: #d32f2f; /* Vermelho padrão de máquinas agrícolas */
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    border: 3px solid #333;
+    z-index: 10;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+/* O Grão (Milho/Soja) */
+.grain {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background-color: #ffd600; /* Amarelo milho */
+    border-radius: 50%;
+    border: 2px solid #f9a825;
+    animation: pulse 1.5s infinite; /* Efeito de brilho */
+}
+
+/* Painel de Pontuação */
+#ui {
+    margin-top: 20px;
+    padding: 15px 40px;
+    background: linear-gradient(145deg, #1b5e20, #2e7d32);
+    border-radius: 50px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: 2px solid #ffffff33;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+#score {
+    color: #ffd600;
+}
+
+/* Animação para o grão pulsar */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
